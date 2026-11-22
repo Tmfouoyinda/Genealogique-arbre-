@@ -1,5 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+/.claude/settings.local.json
+
 # dependencies
 /node_modules
 /.pnp
@@ -20,6 +22,11 @@
 # production
 /build
 
+# Environment
+.env
+.env.*
+!.env.example
+
 # misc
 .DS_Store
 *.pem
@@ -39,3 +46,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/generated/prisma
+
+

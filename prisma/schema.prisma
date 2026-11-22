@@ -1,0 +1,132 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Person {
+  id Int @id @default(autoincrement())
+
+  familyId Int
+  family   Family @relation(fields: [familyId], references: [id])
+
+  firstName String
+  lastName String
+  gender Gender
+
+  fatherId Int?
+  motherId Int?
+
+  father Person? @relation("FatherChildren", fields: [fatherId], references: [id])
+  mother Person? @relation("MotherChildren", fields: [motherId], references: [id])
+  
+  childrenAsFather Person[] @relation("FatherChildren")
+  childrenAsMother Person[] @relation("MotherChildren")
+
+  birthDate DateTime? @db.Date
+  birthDatePrecision DatePrecision?
+
+  isDeceased         Boolean           @default(false)
+  deathDate          DateTime?         @db.Date
+  deathDatePrecision DatePrecision?
+
+  status ValidationStatus  @default(pending)
+
+  personalToken String @unique
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime @updatedAt
+
+  alliancesAsPerson1 Alliance[] @relation("Person1Alliances")
+  alliancesAsPerson2 Alliance[] @relation("Person2Alliances")
+
+  @@index([fatherId])
+  
+  @@index([motherId])
+
+  @@index([familyId])
+
+  @@map("people")
+}
+
+model Alliance {
+
+  id Int @id @default(autoincrement())
+
+  person1Id Int 
+  person2Id Int
+
+  person1 Person @relation("Person1Alliances", fields: [person1Id], references: [id], onDelete: Cascade)
+  person2 Person @relation("Person2Alliances", fields: [person2Id], references: [id], onDelete: Cascade)
+
+  type AllianceType
+  startDate DateTime? @db.Date
+  startDatePrecision DatePrecision?
+  endDate DateTime? @db.Date
+  endDatePrecision DatePrecision?
+  endReason EndReason?
+
+  status ValidationStatus @default(pending)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([person1Id, person2Id])
+
+  @@index([person1Id])
+
+  @@index([person2Id])
+
+  @@map("alliances")
+}
+
+model Family {
+
+  id Int @id @default(autoincrement())
+
+  name String
+
+  persons Person[]
+
+  createdAt DateTime @default(now())
+
+  @@map("families")
+}
+
+enum Gender {
+  male
+  female
+}
+
+enum DatePrecision {
+  exact        // jour, mois et année connus
+  month        // mois et année seulement
+  year         // année seulement
+  approximate  // « vers 1950 »
+}
+
+enum ValidationStatus {
+  pending      // obligatoire : utilisé dans @default(pending)
+  validated
+  rejected
+}
+
+enum AllianceType {
+  marriage
+  customary_marriage
+  partnership
+}
+
+enum EndReason {
+  divorce
+  separation
+  death
+}
