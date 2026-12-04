@@ -21,211 +21,245 @@ async function main() {
   });
 
 
-  // 2. créer Jean dans cette famille
+  // 2. créer les personnes dans cette famille
 
-    const jean = await prisma.person.create({
-        data: {
-            familyId: famille.id,
-            firstName: "Jean",
-            lastName: "Moussavou",
-            gender: "male",
-            personalToken: crypto.randomUUID(),
-
-            birthDate: new Date("1940-01-01"),
-            birthDatePrecision: "approximate",
-
-            isDeceased: true,
-            deathDate: new Date("2011-01-01"),
-            deathDatePrecision: "year",
-        },
-    });
-
-    // 3. créer Marthe dans cette famille
-
-    const marthe = await prisma.person.create({
-        data: {
-            familyId: famille.id,
-            firstName: "Marthe",
-            lastName: "Ikapi",
-            gender: "female",
-            personalToken: crypto.randomUUID(),
-
-            birthDate: new Date("1945-01-01"),
-            birthDatePrecision: "year",
-
-            isDeceased: false,
-
-        },
-    });
-
-    const clarisse = await prisma.person.create({
-      data : {
-        familyId: famille.id,
-        firstName: "Clarisse",
-        lastName: "Nzé",
-        gender: "female",
-        personalToken: crypto.randomUUID(),
-
-
-        birthDate: new Date("1972-01-01"),
-        birthDatePrecision: "approximate",
-
-        isDeceased: false,
-      },
-    });
-
-    const awa = await prisma.person.create({
-      data : {
-        familyId: famille.id,
-        firstName: "Awa",
-        lastName: "Ndong",
-        gender: "female",
-        personalToken: crypto.randomUUID(),
-
-        birthDate: new Date("1996-01-01"),
-        birthDatePrecision: "year",
-
-        isDeceased: false,
-      },
-    });
-
-    const grace = await prisma.person.create({
-      data : {
-        familyId: famille.id,
-        firstName: "Grace",
-        lastName: "Mba",
-        gender: "female",
-        personalToken: crypto.randomUUID(),
-
-
-        birthDate: new Date("1994-01-01"),
-        birthDatePrecision: "year",
-
-        isDeceased: false,
-      },
-    });
-
-    const paul = await prisma.person.create({
+  const jean = await prisma.person.create({
       data: {
-        familyId: famille.id,
-        firstName: "Paul",
-        lastName: "Moussavou",
-        gender: "male",
-        personalToken: crypto.randomUUID(),
+          familyId: famille.id,
+          firstName: "Jean",
+          lastName: "Moussavou",
+          gender: "male",
+          personalToken: crypto.randomUUID(),
 
-        birthDate: new Date("1968-01-01"),
-        birthDatePrecision: "year",
+          birthDate: new Date("1940-01-01"),
+          birthDatePrecision: "approximate",
 
-        isDeceased: false,
-        fatherId: jean.id,
-        motherId: marthe.id,
+          isDeceased: true,
+          deathDate: new Date("2011-01-01"),
+          deathDatePrecision: "year",
       },
-    });
+  });
 
-    const rose = await prisma.person.create({
+  const marthe = await prisma.person.create({
       data: {
-        familyId: famille.id,
-        firstName: "Rose",
-        lastName: "Moussavou",
-        gender: "female",
-        personalToken: crypto.randomUUID(),
+          familyId: famille.id,
+          firstName: "Marthe",
+          lastName: "Ikapi",
+          gender: "female",
+          personalToken: crypto.randomUUID(),
 
-        birthDate: new Date("1971-01-01"),
-        birthDatePrecision: "year",
+          birthDate: new Date("1945-01-01"),
+          birthDatePrecision: "year",
 
-        isDeceased: false,
-        fatherId: jean.id,
-        motherId: marthe.id,
+          isDeceased: false,
+
       },
-    });
+  });
 
-    const joel = await prisma.person.create({
-      data: {
-        familyId: famille.id,
-        firstName: "Joël",
-        lastName: "Moussavou",
-        gender: "male",
-        personalToken: crypto.randomUUID(),
+  const clarisse = await prisma.person.create({
+    data : {
+      familyId: famille.id,
+      firstName: "Clarisse",
+      lastName: "Nzé",
+      gender: "female",
+      personalToken: crypto.randomUUID(),
 
-        birthDate: new Date("1995-04-14"),
-        birthDatePrecision: "exact",
 
-        isDeceased: false,
-        fatherId: paul.id,
-        motherId: clarisse.id,
-      },
-    });
+      birthDate: new Date("1972-01-01"),
+      birthDatePrecision: "approximate",
 
-    const marie = await prisma.person.create({
-      data: {
-        familyId: famille.id,
-        firstName: "Marie",
-        lastName: "Moussavou",
-        gender: "female",
-        personalToken: crypto.randomUUID(),
+      isDeceased: false,
+    },
+  });
 
-        birthDate: new Date("1999-01-01"),
-        birthDatePrecision: "year",
+  const awa = await prisma.person.create({
+    data : {
+      familyId: famille.id,
+      firstName: "Awa",
+      lastName: "Ndong",
+      gender: "female",
+      personalToken: crypto.randomUUID(),
 
-        isDeceased: false,
-        fatherId: paul.id,
-        motherId: clarisse.id,
-      },
-    });
+      birthDate: new Date("1996-01-01"),
+      birthDatePrecision: "year",
 
-    const kevin = await prisma.person.create({
-      data: {
-        familyId: famille.id,
-        firstName: "Kevin",
-        lastName: "Mba",
-        gender: "male",
-        personalToken: crypto.randomUUID(),
+      isDeceased: false,
+    },
+  });
 
-        birthDate: new Date("2016-01-01"),
-        birthDatePrecision: "year",
+  const grace = await prisma.person.create({
+    data : {
+      familyId: famille.id,
+      firstName: "Grace",
+      lastName: "Mba",
+      gender: "female",
+      personalToken: crypto.randomUUID(),
 
-        isDeceased: false,
-        fatherId: joel.id,
-        motherId: grace.id,
-      },
-    });
 
-    const elie = await prisma.person.create({
-      data: {
-        familyId: famille.id,
-        firstName: "Elie",
-        lastName: "Moussavou",
-        gender: "male",
-        personalToken: crypto.randomUUID(),
+      birthDate: new Date("1994-01-01"),
+      birthDatePrecision: "year",
 
-        birthDate: new Date("2019-09-03"),
-        birthDatePrecision: "exact",
+      isDeceased: false,
+    },
+  });
 
-        isDeceased: true,
-        deathDate: new Date("2019-01-01"),
-        deathDatePrecision: "year",
+  const paul = await prisma.person.create({
+    data: {
+      familyId: famille.id,
+      firstName: "Paul",
+      lastName: "Moussavou",
+      gender: "male",
+      personalToken: crypto.randomUUID(),
 
-        fatherId: joel.id,
-        motherId: awa.id,
-      },
-    });
+      birthDate: new Date("1968-01-01"),
+      birthDatePrecision: "year",
 
-    const nathan = await prisma.person.create({
-      data: {
-        familyId: famille.id,
-        firstName: "Nathan",
-        lastName: "Moussavou",
-        gender: "male",
-        personalToken: crypto.randomUUID(),
+      isDeceased: false,
+      fatherId: jean.id,
+      motherId: marthe.id,
+    },
+  });
 
-        birthDate: new Date("2022-01-01"),
-        birthDatePrecision: "year",
+  const rose = await prisma.person.create({
+    data: {
+      familyId: famille.id,
+      firstName: "Rose",
+      lastName: "Moussavou",
+      gender: "female",
+      personalToken: crypto.randomUUID(),
 
-        isDeceased: false,
-        fatherId: joel.id,
-        motherId: awa.id,
-      },
-    });
+      birthDate: new Date("1971-01-01"),
+      birthDatePrecision: "year",
+
+      isDeceased: false,
+      fatherId: jean.id,
+      motherId: marthe.id,
+    },
+  });
+
+  const joel = await prisma.person.create({
+    data: {
+      familyId: famille.id,
+      firstName: "Joël",
+      lastName: "Moussavou",
+      gender: "male",
+      personalToken: crypto.randomUUID(),
+
+      birthDate: new Date("1995-04-14"),
+      birthDatePrecision: "exact",
+
+      isDeceased: false,
+      fatherId: paul.id,
+      motherId: clarisse.id,
+    },
+  });
+
+  const marie = await prisma.person.create({
+    data: {
+      familyId: famille.id,
+      firstName: "Marie",
+      lastName: "Moussavou",
+      gender: "female",
+      personalToken: crypto.randomUUID(),
+
+      birthDate: new Date("1999-01-01"),
+      birthDatePrecision: "year",
+
+      isDeceased: false,
+      fatherId: paul.id,
+      motherId: clarisse.id,
+    },
+  });
+
+  const kevin = await prisma.person.create({
+    data: {
+      familyId: famille.id,
+      firstName: "Kevin",
+      lastName: "Mba",
+      gender: "male",
+      personalToken: crypto.randomUUID(),
+
+      birthDate: new Date("2016-01-01"),
+      birthDatePrecision: "year",
+
+      isDeceased: false,
+      fatherId: joel.id,
+      motherId: grace.id,
+    },
+  });
+
+  const elie = await prisma.person.create({
+    data: {
+      familyId: famille.id,
+      firstName: "Elie",
+      lastName: "Moussavou",
+      gender: "male",
+      personalToken: crypto.randomUUID(),
+
+      birthDate: new Date("2019-09-03"),
+      birthDatePrecision: "exact",
+
+      isDeceased: true,
+      deathDate: new Date("2019-01-01"),
+      deathDatePrecision: "year",
+
+      fatherId: joel.id,
+      motherId: awa.id,
+    },
+  });
+
+  const nathan = await prisma.person.create({
+    data: {
+      familyId: famille.id,
+      firstName: "Nathan",
+      lastName: "Moussavou",
+      gender: "male",
+      personalToken: crypto.randomUUID(),
+
+      birthDate: new Date("2022-01-01"),
+      birthDatePrecision: "year",
+
+      isDeceased: false,
+      fatherId: joel.id,
+      motherId: awa.id,
+    },
+  });
+
+  // 3. créer les alliances
+
+  await prisma.alliance.create({
+    data: {
+      person1Id: Math.min(jean.id, marthe.id),
+      person2Id: Math.max(jean.id, marthe.id),
+
+      type: "customary_marriage",
+
+      endDate: new Date("2011-01-01"),
+      endDatePrecision: "year",
+      endReason: "death",
+    },
+  });
+
+  await prisma.alliance.create({
+    data: {
+      person1Id: Math.min(paul.id, clarisse.id),
+      person2Id: Math.max(paul.id, clarisse.id),
+
+      type: "marriage",
+    },
+  });
+
+  await prisma.alliance.create({
+    data: {
+      person1Id: Math.min(joel.id, awa.id),
+      person2Id: Math.max(joel.id, awa.id),
+
+      type: "marriage",
+
+      startDate: new Date("2021-01-01"),
+      startDatePrecision: "year",
+    },
+  });
 
 }
 
