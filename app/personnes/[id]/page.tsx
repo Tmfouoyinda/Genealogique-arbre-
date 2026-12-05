@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { prisma } from "../../../lib/prisma";
-import { formatDate, formatStatus, formatBorn, formatGeneration, formatAncestor  } from "../../../lib/format";
+import { formatStatus, formatBorn, formatGeneration, formatAncestor, formatDeath  } from "../../../lib/format";
 import Link from "next/link";
 
 export default async function PersonnePage({
@@ -70,9 +70,9 @@ export default async function PersonnePage({
       <h1>
         {personne.firstName} {personne.lastName}
       </h1>
-      <p>{formatBorn(personne.gender)} en  {formatDate(personne.birthDate, personne.birthDatePrecision)}</p>
+      <p>{formatBorn(personne.gender, personne.birthDate, personne.birthDatePrecision)}</p>
       <p>
-        Statut : {formatStatus(personne.gender, personne.isDeceased)} {personne.isDeceased && ` : ${formatDate(personne.deathDate, personne.deathDatePrecision)}`}
+        {personne.isDeceased ? formatDeath(personne.gender, personne.deathDate, personne.deathDatePrecision) : formatStatus(personne.gender, personne.isDeceased)}
       </p>
       {descendants.length > 0 && (
         <>

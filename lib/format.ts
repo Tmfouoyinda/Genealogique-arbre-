@@ -33,8 +33,35 @@ export function formatStatus(gender: "male" | "female", isDeceased: boolean): st
     }
 }
 
-export function formatBorn(gender: "male" | "female"): string {
-    return gender === "female" ? "Née" : "Né";
+export function formatDeath(gender: "male" | "female", date: Date | null, precision: "exact" | "month" | "approximate" | "year" | null): string {
+    const mot = gender === "male" ? "Décédé" : "Décédée";
+    return `${mot} ${formatDatePhrase(date, precision)}`;
+}
+
+// La date précédée du bon petit mot : « le 3 mars 1940 », « en 1940 », « vers 1940 ».
+// Sert pour la naissance comme pour le décès.
+export function formatDatePhrase(date: Date | null, precision: "exact" | "month" | "approximate" | "year" | null): string {
+    if (!date || !precision) {
+        return "à une date inconnue";
+    }
+
+    const texte = formatDate(date, precision);
+
+    switch (precision) {
+        case "exact":
+            return `le ${texte}`;
+        case "month":
+        case "year":
+            return `en ${texte}`;
+        case "approximate":
+            // formatDate écrit déjà « vers » : on ne le répète pas
+            return texte;
+    }
+}
+
+export function formatBorn(gender: "male" | "female", date: Date | null, precision: "exact" | "month" | "approximate" | "year" | null): string {
+    const mot = gender === "male" ? "Né" : "Née";
+    return `${mot} ${formatDatePhrase(date, precision)}`;
 }
 
 export function formatGeneration(level: number): string {

@@ -1,5 +1,5 @@
 import { prisma } from "../../lib/prisma";
-import { formatBorn, formatDate, formatStatus } from "../../lib/format";
+import { formatBorn,  formatStatus, formatDeath } from "../../lib/format";
 
 
 export default async function PersonnesPage() {
@@ -13,7 +13,7 @@ export default async function PersonnesPage() {
             <ul>
                 {personnes.map((personne) => (
                     <li key={personne.id}>
-                        {personne.firstName} {personne.lastName} - {formatBorn(personne.gender)} en {formatDate(personne.birthDate, personne.birthDatePrecision)} - {formatStatus(personne.gender, personne.isDeceased)} {personne.isDeceased && ` : ${formatDate(personne.deathDate, personne.deathDatePrecision)}`}
+                        {personne.firstName} {personne.lastName} - {formatBorn(personne.gender, personne.birthDate, personne.birthDatePrecision)} - {personne.isDeceased ? formatDeath(personne.gender, personne.deathDate, personne.deathDatePrecision) : formatStatus(personne.gender, personne.isDeceased)}
                     </li>
                 ))}
             </ul>
